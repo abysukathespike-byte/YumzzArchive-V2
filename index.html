@@ -1087,6 +1087,39 @@ textarea.fm-i{resize:vertical}
 .ex-th{width:38px;height:38px;border-radius:10px;object-fit:cover;background:#111}
 .stabs{gap:6px;padding:12px 14px}
 .stab{padding:9px 13px}
+
+/* ── V2.1: webview, efek role, polish ── */
+.file-ov{position:absolute;inset:0;width:100%;height:100%;opacity:0;z-index:3;cursor:pointer;font-size:16px}
+.up-box input[type=file],.ex-prev input[type=file],.pfp-btn input[type=file]{font-size:16px!important;z-index:3}
+.pfp-avatar{position:relative;display:block;width:76px;height:76px;border-radius:50%;flex-shrink:0}
+.pfp-avatar img{position:relative;z-index:1}.pfp-cam{z-index:2}
+label.pfp-btn2{position:relative;cursor:pointer}
+.chat-attach{position:relative;overflow:hidden;cursor:pointer}
+.rl{--c:#999;display:inline-flex;align-items:center;gap:5px;padding:1px 7px;border-radius:7px;border:1px solid var(--c);background:color-mix(in srgb,var(--c) 10%,#000);vertical-align:middle;max-width:100%}
+.rl .rl-i{color:var(--c);font-size:.82em}
+.rl-premium{--c:#3b82f6}.rl-vip{--c:#eab308}
+.rl-vvip{--c:#e879f9;box-shadow:0 0 10px rgba(232,121,249,.35);animation:glow-vvip 2s infinite}
+.rl-mod{--c:#22c55e}.rl-admin{--c:#3b82f6;box-shadow:0 0 8px rgba(59,130,246,.35)}
+.rl-owner{--c:#f97316;border-color:#ef4444;box-shadow:0 0 12px rgba(239,68,68,.5),inset 0 0 8px rgba(249,115,22,.2);animation:fireglow 1.1s ease-in-out infinite alternate}
+.rl-owner .rl-i{color:#fb923c;animation:flame .45s ease-in-out infinite alternate;filter:drop-shadow(0 0 5px #f97316)}
+.rl-owner .un{background:linear-gradient(180deg,#fff7ed,#fbbf24 40%,#f97316 72%,#ef4444);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;animation:none}
+@keyframes fireglow{from{box-shadow:0 0 8px rgba(239,68,68,.4),inset 0 0 6px rgba(249,115,22,.15)}to{box-shadow:0 0 18px rgba(249,115,22,.8),inset 0 0 10px rgba(249,115,22,.3)}}
+@keyframes flame{from{transform:scale(.9) rotate(-7deg)}to{transform:scale(1.2) rotate(7deg)}}
+.lb-tabs{display:flex;gap:8px;padding:0 16px;margin:6px 0 4px;overflow-x:auto}
+.lb-tabs button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 10px;border-radius:12px;background:var(--card);border:1px solid var(--border2);color:var(--muted);font-size:12.5px;font-weight:700;white-space:nowrap;transition:.2s}
+.lb-tabs button.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.lb-desc{display:flex;gap:9px;align-items:flex-start;font-size:11.5px;color:var(--muted);line-height:1.55;margin:8px 2px 12px}.lb-desc i{margin-top:2px}
+.pd-name .rl{padding:0 5px;font-size:11.5px}.pd-name .un{font-size:12px}
+/* polish */
+#main-app{background-image:radial-gradient(ellipse 70% 28% at 50% 0,rgba(99,102,241,.09),transparent)}
+.stat-card,.profile-card,.acc-menu-item,.feat,.team-card,.blog-card,.rk-card,.rl-card,.qk-row,.lb-card,.sosial-item,.lb-me,.qk-hero,.rk-hero{background-image:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0));border-color:#242424}
+.section-header h3{position:relative;padding-left:12px}
+.section-header h3::before{content:'';position:absolute;left:0;top:50%;width:3px;height:14px;transform:translateY(-50%);border-radius:3px;background:linear-gradient(#3b82f6,#a855f7)}
+#sidebar{background:linear-gradient(180deg,#0b0b0b,#040404)}
+.sb-item.active{background:linear-gradient(90deg,rgba(255,255,255,.1),transparent)}
+.btn-full,.auth-btn-primary{box-shadow:0 8px 22px rgba(255,255,255,.07)}
+.profile-card{box-shadow:0 12px 34px rgba(0,0,0,.45)}
+@media (hover:hover){.stat-card:hover,.sosial-item:hover,.acc-menu-item:hover{border-color:#3a3a3a}}
 </style>
 </head>
 <body>
@@ -1335,8 +1368,7 @@ textarea.fm-i{resize:vertical}
       <div class="chat-input-wrap">
         <div class="reply-bar hidden" id="reply-bar"><div class="rb-line"></div><div class="rb-txt"><b id="rb-name"></b><span id="rb-text"></span></div><button type="button" onclick="cancelReply()" aria-label="Batal balas"><i class="fa-solid fa-xmark"></i></button></div>
         <div class="mention-box hidden" id="mention-box"></div>
-        <button type="button" class="chat-attach" onclick="document.getElementById('chat-img').click()" aria-label="Kirim gambar"><i class="fa-regular fa-image"></i></button>
-        <input type="file" id="chat-img" accept="image/*" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" onchange="sendChatImage(this,'global')">
+        <label class="chat-attach" aria-label="Kirim gambar"><i class="fa-regular fa-image"></i><input type="file" id="chat-img" accept="image/*" class="file-ov" onchange="sendChatImage(this,'global')"></label>
         <input class="chat-input" id="global-chat-input" placeholder="Tulis pesan... (@ untuk tag)" maxlength="300" autocomplete="off">
         <button class="chat-send" onclick="sendGlobalChat()"><i class="fa-solid fa-paper-plane"></i></button>
       </div>
@@ -1358,8 +1390,7 @@ textarea.fm-i{resize:vertical}
         </div>
         <div class="chat-messages" id="pc-messages"></div>
         <div class="chat-input-wrap">
-          <button type="button" class="chat-attach" onclick="document.getElementById('pc-img').click()" aria-label="Kirim gambar"><i class="fa-regular fa-image"></i></button>
-          <input type="file" id="pc-img" accept="image/*" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" onchange="sendChatImage(this,'private')">
+          <label class="chat-attach" aria-label="Kirim gambar"><i class="fa-regular fa-image"></i><input type="file" id="pc-img" accept="image/*" class="file-ov" onchange="sendChatImage(this,'private')"></label>
           <input class="chat-input" id="pc-input" placeholder="Tulis pesan..." maxlength="500" autocomplete="off">
           <button class="chat-send" onclick="pcSend()"><i class="fa-solid fa-paper-plane"></i></button>
         </div>
@@ -1379,6 +1410,7 @@ textarea.fm-i{resize:vertical}
   <!-- LEADERBOARD -->
   <div id="page-leaderboard" class="page hidden">
     <div class="section-header" style="padding-top:20px"><h3><i class="fa-solid fa-trophy" style="color:var(--yellow)"></i> Leaderboard</h3><span class="see-all" id="lb-season"></span></div>
+    <div class="lb-tabs" id="lb-tabs"></div>
     <div id="lb-body"></div>
   </div>
 
@@ -1510,11 +1542,10 @@ textarea.fm-i{resize:vertical}
     <div class="form-group">
       <label>Foto Profil</label>
       <div class="pfp-up">
-        <button type="button" class="pfp-avatar" onclick="document.getElementById('pfp-file').click()" aria-label="Ganti foto profil"><img id="set-pfp-preview" src="https://ui-avatars.com/api/?name=U&background=111&color=fff&size=80" alt=""><span class="pfp-cam"><i class="fa-solid fa-camera"></i></span></button>
-        <div><button type="button" class="pfp-btn2" id="pfp-btn" onclick="document.getElementById('pfp-file').click()"><i class="fa-solid fa-image"></i> Pilih Foto</button>
+        <div class="pfp-avatar"><img id="set-pfp-preview" src="https://ui-avatars.com/api/?name=U&background=111&color=fff&size=80" alt=""><span class="pfp-cam"><i class="fa-solid fa-camera"></i></span><input type="file" id="pfp-file" accept="image/*" class="file-ov" onchange="pickPfp(this)"></div>
+        <div><label class="pfp-btn2" id="pfp-btn" for="pfp-file"><i class="fa-solid fa-image"></i> Pilih Foto</label>
         <div class="form-hint" id="pfp-hint">JPG atau PNG. Foto langsung diterapkan.</div></div>
       </div>
-      <input type="file" id="pfp-file" accept="image/*" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" onchange="pickPfp(this)">
       <input type="hidden" id="set-pfp">
     </div>
     <div class="form-group">
@@ -2137,6 +2168,7 @@ async function loadBlogs() {
   handleHashRoute();
 }
 async function loadBlogList(){
+  const fab=document.querySelector(".blog-fab"); if(fab) fab.innerHTML=canWriteBlog()?'<i class="fa-solid fa-pen"></i> Tulis':'<i class="fa-solid fa-lock"></i> Tulis';
   const box=document.getElementById('blog-all-list');
   box.innerHTML='<div class="skel"></div><div class="skel"></div>';
   try{
@@ -2145,6 +2177,7 @@ async function loadBlogList(){
   }catch(e){box.innerHTML='<p style="color:var(--muted);text-align:center">Gagal memuat.</p>';}
 }
 window.openBlogWrite=function(){
+  if(!canWriteBlog()) return sxOpen({icon:"lock",title:"Khusus Premium ke Atas",text:"Menulis artikel blog hanya untuk role Premium, VIP, VVIP, dan tim. Kamu tetap bisa membaca dan berkomentar kapan saja.",ok:"Mengerti"});
   blogCoverUrl="";
   document.getElementById('bw-title').value="";document.getElementById('bw-content').value="";
   document.getElementById('bw-cover-inner').innerHTML='<i class="fa-regular fa-image" style="font-size:26px"></i><span>Tap untuk upload foto</span>';
@@ -2159,6 +2192,7 @@ window.pickBlogCover=async function(inp){
 };
 window.submitBlog=async function(){
   if(!currentUser||blogBusy) return;
+  if(!canWriteBlog()) return showToast("Menulis artikel khusus Premium ke atas","error");
   const title=document.getElementById('bw-title').value.trim();
   const content=document.getElementById('bw-content').value.trim();
   if(title.length<5) return showToast('Judul minimal 5 karakter','error');
@@ -2188,7 +2222,6 @@ async function openBlogRead(id){
     <div class="post-content">${paras}</div>
     <div class="post-actions">
       <button class="pa-btn ${liked?'liked':''}" id="like-btn" onclick="toggleLike('${escapeHtml(id)}')"><i class="fa-${liked?'solid':'regular'} fa-heart"></i> <span id="like-n">${likes.length}</span></button>
-      <button class="pa-btn" onclick="shareBlog()"><i class="fa-solid fa-share-nodes"></i> Bagikan</button>
       ${canDel?`<button class="pa-btn" style="color:var(--red)" onclick="deleteBlog('${escapeHtml(id)}')"><i class="fa-solid fa-trash"></i></button>`:''}
     </div>
     <h4 style="font-size:14px;margin-bottom:12px">Komentar</h4>
@@ -2206,10 +2239,6 @@ window.toggleLike=async function(id){
     btn.classList.toggle('liked',!was); btn.querySelector('i').className=`fa-${was?'regular':'solid'} fa-heart`;
     const n=document.getElementById('like-n'); n.textContent=Math.max(0,(+n.textContent)+(was?-1:1));
   }catch(e){showToast('Gagal','error');}
-};
-window.shareBlog=async function(){
-  const url=location.origin+location.pathname+'#blog/'+openBlogId;
-  try{ if(navigator.share) await navigator.share({title:'Blog Komunitas',url}); else {await navigator.clipboard.writeText(url);showToast('Link disalin','success');} }catch(e){}
 };
 async function loadComments(id){
   const box=document.getElementById('cm-list'); if(!box) return;
@@ -2240,12 +2269,12 @@ async function handleHashRoute() {
 
 // ── FORMAT ──
 function formatNameTag(u){
-  const color=getRankColor(u.rank);
-  let name=`<span class="un rk-${rankSlug(u.rank)}">${escapeHtml(u.username)}</span>`;
-  const badges={Premium:`border-premium`,VIP:`border-vip`,"VVIP+":`border-vvip`,MODERATOR:`border-mod`,ADMIN:`border-admin`,OWNER:`border-owner`};
-  const icons={Premium:`<i class="fa-solid fa-gem" style="color:var(--acc-premium)"></i>`,VIP:`<i class="fa-solid fa-star" style="color:var(--acc-vip)"></i>`,"VVIP+":`<i class="fa-solid fa-crown" style="color:var(--acc-vvip)"></i>`,MODERATOR:`<i class="fa-solid fa-shield-halved" style="color:var(--acc-mod)"></i>`,ADMIN:`<i class="fa-solid fa-user-gear" style="color:var(--acc-admin)"></i>`,OWNER:`<i class="fa-solid fa-fire" style="color:var(--acc-owner)"></i>`};
-  if(badges[u.access]) name=`<span class="${badges[u.access]}">${icons[u.access]||""} ${name}</span>`;
-  return name;
+  const acc=u.access==='VVIP+'?'VVIP':u.access;
+  const map={Premium:['rl-premium','gem'],VIP:['rl-vip','star'],VVIP:['rl-vvip','crown'],MODERATOR:['rl-mod','shield-halved'],ADMIN:['rl-admin','user-gear'],OWNER:['rl-owner','fire']};
+  const nm=`<span class="un rk-${rankSlug(u.rank)}">${escapeHtml(u.username)}</span>`;
+  const m=map[acc];
+  if(!m) return nm;
+  return `<span class="rl ${m[0]}"><i class="fa-solid fa-${m[1]} rl-i"></i>${nm}</span>`;
 }
 function getRankColor(r){return({Rookie:"var(--rank-rookie)",Junior:"var(--rank-junior)",Senior:"var(--rank-senior)",Pro:"var(--rank-pro)",Master:"var(--rank-master)",Mythical:"var(--rank-mythical)",Enthernal:"var(--rank-enthernal)","Nova Prix":"var(--rank-nova)"})[r]||"#fff"}
 
@@ -2667,6 +2696,7 @@ async function postGlobal(txt,img){
   try{
     await push(ref(db,"chats/global"),payload);
     cancelReply(); gid("mention-box").classList.add("hidden"); addExp(3,"chat");
+    runTransaction(ref(db,'users/'+currentUser.id+'/chatCount'),c=>(c||0)+1).catch(()=>{});
     if(txt&&botCfg.enabled&&Date.now()-lastBot>8000){
       const low=txt.toLowerCase();
       const hit=Object.values(botCfg.rules||{}).find(r=>r.k&&low.includes(String(r.k).toLowerCase()));
@@ -2784,6 +2814,7 @@ window.submitRedeem = async function() {
     if(d.quota){ const b=(await get(ref(db,'users/'+uid+'/bonusQuota'))).val()||0; upd.bonusQuota=b+d.quota; got.push("+"+d.quota+" kuota"); quotaLogPush({type:"redeem",amount:d.quota,code}); }
     if(d.resetQuota){ upd.premiumUsedToday = 0; got.push("Kuota direset"); }
     if(d.exp){ const e0=(await get(ref(db,'users/'+uid+'/exp'))).val()||0, e1=e0+d.exp; upd.exp=e1; if(!d.rank) upd.rank=rankFromExp(e1).n; got.push("+"+d.exp+" EXP"); }
+    if(upd.rank&&rankIdx(upd.rank)>rankIdx(currentUser.rank)) announceRankUp(currentUser.username,upd.rank);
     if(Object.keys(upd).length) await update(ref(db,'users/'+uid), upd);
     showToast("Berhasil: "+(got.join(", ")||"kode ditukar"),"success");
     inp.value='';
@@ -3045,26 +3076,32 @@ window.stBcRetract=async()=>{ if(!need(3)) return; await remove(ref(db,'settings
 // ══════════════════════════ RANK, EXP, SIDEBAR, SEASON ══════════════════════════
 const RANKS=[
  {n:'Rookie',min:0,c:'#9a9a9a',i:'user',perks:['Username abu-abu','Tanpa efek khusus']},
- {n:'Junior',min:100,c:'#22c55e',i:'seedling',perks:['Username hijau','Badge Junior']},
- {n:'Senior',min:350,c:'#22c55e',i:'shield-halved',perks:['Username hijau','Badge Senior','Border avatar hijau']},
- {n:'Pro',min:800,c:'#3b82f6',i:'bolt',perks:['Username biru','Badge Pro','Border avatar biru']},
- {n:'Master',min:1600,c:'#f97316',i:'fire',perks:['Username oranye','Badge Master','Border oranye + api di belakang avatar']},
- {n:'Mythical',min:3000,c:'#a855f7',i:'dragon',perks:['Username ungu','Badge Mythical','Border ungu glow + tanduk']},
- {n:'Enthernal',min:5500,c:'#ef4444',i:'crown',perks:['Username merah','Badge Enthernal','Border merah menyala + mahkota']},
- {n:'Nova Prix',min:9000,c:'#e879f9',i:'star',perks:['Username rainbow bergerak','Badge Nova Prix','Border rainbow + cincin Saturnus 3D']}
+ {n:'Junior',min:500,c:'#22c55e',i:'seedling',perks:['Username hijau','Badge Junior']},
+ {n:'Senior',min:2000,c:'#22c55e',i:'shield-halved',perks:['Username hijau','Badge Senior','Border avatar hijau']},
+ {n:'Pro',min:6000,c:'#3b82f6',i:'bolt',perks:['Username biru','Badge Pro','Border avatar biru']},
+ {n:'Master',min:15000,c:'#f97316',i:'fire',perks:['Username oranye','Badge Master','Border oranye + api di belakang avatar']},
+ {n:'Mythical',min:35000,c:'#a855f7',i:'dragon',perks:['Username ungu','Badge Mythical','Border ungu glow + tanduk']},
+ {n:'Enthernal',min:75000,c:'#ef4444',i:'crown',perks:['Username merah','Badge Enthernal','Border merah menyala + mahkota']},
+ {n:'Nova Prix',min:150000,c:'#e879f9',i:'star',perks:['Username rainbow bergerak','Badge Nova Prix','Border rainbow + cincin Saturnus 3D']}
 ];
 const rankSlug=n=>n==='Nova Prix'?'nova':String(n||'Rookie').toLowerCase();
 const rankIdx=n=>Math.max(0,RANKS.findIndex(r=>r.n===n));
 const rankInfo=n=>RANKS[rankIdx(n)];
 const rankMin=n=>rankInfo(n).min;
 const rankFromExp=e=>{let r=RANKS[0];for(const x of RANKS) if((e||0)>=x.min) r=x;return r;};
-let topIds=[], seasonN=1, seasonCfg=null, soTimer=null, soActive=null, staffTry=false;
+let topIds=[], topGameIds=[], topChatIds=[], seasonN=1, seasonCfg=null, soTimer=null, soActive=null, staffTry=false;
 const topIdx=id=>topIds.indexOf(id);
 const nf=n=>(n||0).toLocaleString('id-ID');
 
+function topBdg(i,icon,label){ return `<span class="bdg top t${i+1}" title="${label}"><i class="fa-solid fa-${icon}"></i>#${i+1}</span>`; }
 function badgesHTML(u){
-  let h=''; const ti=u.id?topIdx(u.id):-1;
-  if(ti>-1&&ti<3) h+=`<span class="bdg top t${ti+1}"><i class="fa-solid fa-chart-simple"></i>#${ti+1}</span>`;
+  let h='';
+  if(u.id){
+    const a=topIds.indexOf(u.id), b=topGameIds.indexOf(u.id), c=topChatIds.indexOf(u.id);
+    if(a>-1&&a<3) h+=topBdg(a,'chart-simple','Top Rank');
+    if(b>-1&&b<3) h+=topBdg(b,'gamepad','Top Game');
+    if(c>-1&&c<3) h+=topBdg(c,'comments','Top Chat');
+  }
   const ri=rankIdx(u.rank);
   if(ri>=1) h+=`<span class="bdg rk-${rankSlug(u.rank)}"><i class="fa-solid fa-${RANKS[ri].i}"></i>${RANKS[ri].n}</span>`;
   if(u.vp>0) h+=`<span class="bdg vp">[VP~${u.vp}]</span>`;
@@ -3125,7 +3162,7 @@ async function addExp(amount,key){
     if(nr!==currentUser.rank){
       const up=rankIdx(nr)>rankIdx(currentUser.rank); currentUser.rank=nr;
       await update(ref(db,'users/'+currentUser.id),{rank:nr});
-      if(up) sxOpen({icon:rankInfo(nr).i,title:'Naik Pangkat!',text:'Selamat, kamu sekarang '+nr+'. Cek benefit barumu di halaman Rank.',ok:'Keren'});
+      if(up){ sxOpen({icon:rankInfo(nr).i,title:'Naik Pangkat!',text:'Selamat, kamu sekarang '+nr+'. Cek benefit barumu di halaman Rank.',ok:'Keren'}); announceRankUp(currentUser.username,nr); }
     }
     refreshUserUI();
   }catch(e){}
@@ -3137,26 +3174,47 @@ async function fetchTop(n=10){
   return Object.entries(o).map(([id,v])=>({id,username:v.username,pfp:v.pfp,rank:v.rank,exp:v.exp||0,vp:v.vp||0,access:v.access}))
     .filter(x=>x.exp>0).sort((a,b)=>b.exp-a.exp).slice(0,n);
 }
-async function refreshTop(){ try{ topIds=(await fetchTop(3)).map(x=>x.id); }catch(e){} }
+async function refreshTop(){
+  try{
+    const o=(await get(ref(db,'users'))).val()||{};
+    const arr=Object.entries(o).map(([id,v])=>({id,exp:v.exp||0,gameScore:v.gameScore||0,chatCount:v.chatCount||0}));
+    const top=k=>arr.filter(x=>x[k]>0).sort((a,b)=>b[k]-a[k]).slice(0,3).map(x=>x.id);
+    topIds=top('exp'); topGameIds=top('gameScore'); topChatIds=top('chatCount');
+  }catch(e){}
+}
 async function fetchRanked(){
   const o=(await get(ref(db,'users'))).val()||{};
-  return Object.entries(o).map(([id,v])=>({id,username:v.username,pfp:v.pfp,rank:v.rank,exp:v.exp||0,vp:v.vp||0,access:v.access}))
-    .sort((a,b)=>b.exp-a.exp||(a.username||'').localeCompare(b.username||''));
+  return Object.entries(o).map(([id,v])=>({id,username:v.username,pfp:v.pfp,rank:v.rank,exp:v.exp||0,gameScore:v.gameScore||0,chatCount:v.chatCount||0,vp:v.vp||0,access:v.access}));
 }
-async function renderLeaderboard(){
-  const box=gid('lb-body'); gid('lb-season').textContent='Season '+seasonN;
-  box.innerHTML='<div class="skel" style="margin:16px;height:300px"></div>';
-  let all=[]; try{ all=await fetchRanked(); }catch(e){ box.innerHTML='<div class="empty-state"><i class="fa-solid fa-triangle-exclamation"></i><h3>Gagal memuat</h3><p>'+escapeHtml(e.message||'Periksa koneksi')+'</p></div>'; return; }
-  const ranked=all.filter(x=>x.exp>0); topIds=ranked.slice(0,3).map(x=>x.id);
-  if(!ranked.length){ box.innerHTML='<div class="empty-state"><i class="fa-solid fa-trophy"></i><h3>Belum ada peringkat</h3><p>Chat, cari script, atau redeem kode untuk dapat EXP.</p></div>'; return; }
-  const me=currentUser, myIdx=all.findIndex(x=>x.id===me.id);
-  const myExp=me.exp||0;
-  const gap=myIdx>0?(all[myIdx-1].exp-myExp+1):0;
-  const meCard=`<div class="lb-me"><div class="lb-me-pos">#${myIdx+1}</div><div class="lb-me-mid"><b>Posisi kamu</b><span>${nf(myExp)} EXP · ${myIdx===0?'Kamu di puncak!':nf(gap)+' EXP lagi untuk naik ke #'+myIdx}</span></div>${avatarHTML(me,38)}</div>`;
-  const pd=(u,pos,size)=>u?`<div class="pd p${pos}">${pos===1?'<i class="fa-solid fa-crown pd-crown"></i>':''}<div class="pd-av">${avatarHTML(u,size)}</div><div class="pd-name"><span class="un rk-${rankSlug(u.rank)}">${escapeHtml(u.username)}</span></div><div class="pd-rank"><i class="fa-solid fa-${rankInfo(u.rank).i}"></i>${escapeHtml(u.rank||'Rookie')}</div><div class="pd-xp"><i class="fa-solid fa-bolt"></i>${nf(u.exp)}</div><div class="pd-base"><span>${pos}</span></div></div>`:'<div class="pd"></div>';
-  const maxExp=ranked[0].exp||1;
-  const rows=ranked.slice(3,10).map((u,i)=>`<div class="lb-row2${u.id===me.id?' me':''}" style="animation-delay:${i*.05}s"><div class="pos">${i+4}</div>${avatarHTML(u,38)}<div class="mid"><div class="nm">${nameHTML(u)}</div><div class="bar"><div style="width:${Math.max(4,Math.round(u.exp/maxExp*100))}%"></div></div></div><div class="xp">${nf(u.exp)}<small>EXP</small></div></div>`).join('');
-  box.innerHTML=`<div class="lb2">${meCard}<div class="podium">${pd(ranked[1],2,60)}${pd(ranked[0],1,78)}${pd(ranked[2],3,60)}</div>${rows?`<div class="lb-card">${rows}</div>`:''}</div>`;
+const LB_KINDS={
+  rank:{k:'exp',unit:'EXP',icon:'bolt',title:'Rank',desc:'Peringkat berdasarkan total EXP season ini.'},
+  game:{k:'gameScore',unit:'Poin',icon:'gamepad',title:'Game',desc:'Gabungan skor terbaik dari semua game di Game Zone (tanpa game taruhan).'},
+  chat:{k:'chatCount',unit:'Pesan',icon:'comments',title:'Top Chat',desc:'Jumlah pesan di Global Chat selama season ini.'}
+};
+let lbKind='rank', lbCache=null;
+window.lbTab=function(k){ lbKind=k; renderLeaderboard(true); };
+async function renderLeaderboard(useCache){
+  const box=gid('lb-body'), cfg=LB_KINDS[lbKind], key=cfg.k;
+  gid('lb-season').textContent='Season '+seasonN;
+  gid('lb-tabs').innerHTML=Object.entries(LB_KINDS).map(([k,c])=>`<button class="${k===lbKind?'on':''}" onclick="lbTab('${k}')"><i class="fa-solid fa-${c.icon}"></i>${c.title}</button>`).join('');
+  if(!useCache||!lbCache){
+    box.innerHTML='<div class="skel" style="margin:16px;height:300px"></div>';
+    try{ lbCache=await fetchRanked(); }catch(e){ box.innerHTML='<div class="empty-state"><i class="fa-solid fa-triangle-exclamation"></i><h3>Gagal memuat</h3><p>'+escapeHtml(e.message||'Periksa koneksi')+'</p></div>'; return; }
+  }
+  const all=lbCache;
+  const topOf=k=>all.filter(x=>x[k]>0).sort((a,b)=>b[k]-a[k]).slice(0,3).map(x=>x.id);
+  topIds=topOf('exp'); topGameIds=topOf('gameScore'); topChatIds=topOf('chatCount');
+  const sorted=[...all].sort((a,b)=>b[key]-a[key]||(a.username||'').localeCompare(b.username||''));
+  const ranked=sorted.filter(x=>x[key]>0);
+  const intro=`<div class="lb-desc"><i class="fa-solid fa-circle-info"></i>${cfg.desc}</div>`;
+  if(!ranked.length){ box.innerHTML=intro+`<div class="empty-state" style="min-height:40vh"><i class="fa-solid fa-trophy"></i><h3>Belum ada peringkat</h3><p>Jadilah yang pertama masuk papan ini.</p></div>`; return; }
+  const me=currentUser, myIdx=sorted.findIndex(x=>x.id===me.id), myVal=myIdx>-1?sorted[myIdx][key]:0;
+  const gap=myIdx>0?(sorted[myIdx-1][key]-myVal+1):0;
+  const meCard=`<div class="lb-me"><div class="lb-me-pos">#${myIdx+1}</div><div class="lb-me-mid"><b>Posisi kamu</b><span>${nf(myVal)} ${cfg.unit} · ${myIdx===0?'Kamu di puncak!':nf(gap)+' '+cfg.unit+' lagi untuk naik ke #'+myIdx}</span></div>${avatarHTML(me,38)}</div>`;
+  const pd=(u,pos,size)=>u?`<div class="pd p${pos}">${pos===1?'<i class="fa-solid fa-crown pd-crown"></i>':''}<div class="pd-av">${avatarHTML(u,size)}</div><div class="pd-name">${formatNameTag(u)}</div><div class="pd-rank"><i class="fa-solid fa-${rankInfo(u.rank).i}"></i>${escapeHtml(u.rank||'Rookie')}</div><div class="pd-xp"><i class="fa-solid fa-${cfg.icon}"></i>${nf(u[key])}</div><div class="pd-base"><span>${pos}</span></div></div>`:'<div class="pd"></div>';
+  const maxV=ranked[0][key]||1;
+  const rows=ranked.slice(3,10).map((u,i)=>`<div class="lb-row2${u.id===me.id?' me':''}" style="animation-delay:${i*.05}s"><div class="pos">${i+4}</div>${avatarHTML(u,38)}<div class="mid"><div class="nm">${nameHTML(u)}</div><div class="bar"><div style="width:${Math.max(4,Math.round(u[key]/maxV*100))}%"></div></div></div><div class="xp">${nf(u[key])}<small>${cfg.unit}</small></div></div>`).join('');
+  box.innerHTML=`<div class="lb2">${intro}${meCard}<div class="podium">${pd(ranked[1],2,60)}${pd(ranked[0],1,78)}${pd(ranked[2],3,60)}</div>${rows?`<div class="lb-card">${rows}</div>`:''}</div>`;
 }
 
 // ---- Halaman Rank ----
@@ -3253,9 +3311,9 @@ window.stResetAll=async()=>{
   if(v===null) return; if(v!=='RESET') return showToast('Konfirmasi salah, dibatalkan','error');
   try{
     const all=(await get(ref(db,'users'))).val()||{}, upd={};
-    for(const id of Object.keys(all)){ upd[id+'/exp']=0; upd[id+'/rank']='Rookie'; upd[id+'/vp']=null; upd[id+'/bonusQuota']=0; upd[id+'/premiumUsedToday']=0; upd[id+'/mutedUntil']=null; upd[id+'/scriptsViewed']=0; }
+    for(const id of Object.keys(all)){ upd[id+'/exp']=0; upd[id+'/rank']='Rookie'; upd[id+'/vp']=null; upd[id+'/bonusQuota']=0; upd[id+'/premiumUsedToday']=0; upd[id+'/mutedUntil']=null; upd[id+'/scriptsViewed']=0; upd[id+'/chatCount']=0; upd[id+'/gameScore']=0; }
     if(Object.keys(upd).length) await update(ref(db,'users'),upd);
-    await Promise.all(['chats','blogs','blog_comments','redeem_codes','online','warnings','quota_log','settings/broadcast','settings/seasonMode'].map(x=>remove(ref(db,x))));
+    await Promise.all(['chats','blogs','blog_comments','redeem_codes','online','warnings','quota_log','game_best','settings/broadcast','settings/seasonMode'].map(x=>remove(ref(db,x))));
     await set(ref(db,'settings/season'),{n:1,ts:Date.now()});
     topIds=[]; showToast('Database direset. Memuat ulang...','success'); setTimeout(()=>location.reload(),1500);
   }catch(e){ showToast('Gagal reset: '+e.message,'error'); }
@@ -3266,11 +3324,11 @@ window.stSeasonNext=async()=>{
   try{
     const all=(await get(ref(db,'users'))).val()||{}, upd={};
     for(const [id,u] of Object.entries(all)){
-      upd[id+'/exp']=0; upd[id+'/rank']='Rookie';
+      upd[id+'/exp']=0; upd[id+'/rank']='Rookie'; upd[id+'/chatCount']=0; upd[id+'/gameScore']=0;
       if((u.exp||0)>=RANKS[7].min||u.rank==='Nova Prix') upd[id+'/vp']=(u.vp||0)+1;
     }
     await update(ref(db,'users'),upd);
-    await remove(ref(db,'chats/global'));
+    await remove(ref(db,'chats/global')); await remove(ref(db,'game_best'));
     await set(ref(db,'settings/season'),{n:seasonN+1,ts:Date.now()});
     showToast('Season '+(seasonN+1)+' dimulai. Semua user direset','success');
   }catch(e){ showToast('Gagal: '+e.message,'error'); }
@@ -3780,6 +3838,12 @@ function startBanWatch(){
     Object.assign(currentUser,{isBanned:v.isBanned,bannedUntil:v.bannedUntil,banReason:v.banReason,bannedBy:v.bannedBy});
     if(banStatus(currentUser)) showBanOverlay(currentUser); else hideBanOverlay();
   });
+}
+
+// ── V2.1 ──
+const canWriteBlog=()=>currentUser&&['Premium','VIP','VVIP','VVIP+','MODERATOR','ADMIN','OWNER'].includes(currentUser.access);
+function announceRankUp(name,rank){
+  push(ref(db,'chats/global'),{uid:'bot',name:botCfg.name||'Yumzz Bot',text:`${name} naik rank menjadi ${rank}!`,ts:Date.now(),bot:true}).catch(()=>{});
 }
 
 // ── RIPPLE TOMBOL ──
